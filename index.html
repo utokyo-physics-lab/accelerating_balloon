@@ -1,55 +1,63 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light">
-
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>加速する車と風船シミュレーター</title>
+    <title>加速と風船のふしぎ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 </head>
-
 <body>
-    <main class="container">
+    <main>
         <header>
-            <hgroup>
-                <h1 class="logo-text">加速と見かけの重力（風船のふしぎ）</h1>
-                <p>電車が急発進すると、天井からぶら下がったりんごはどっちに動く？床につないだヘリウム風船はどうなるかな？</p>
-            </hgroup>
+            <div class="badge">🎈 見かけの重力実験</div>
+            <h1>加速する乗り物と<span class="hl">見かけの重力</span></h1>
+            <p class="sub">風船は加速方向へ・りんごは逆方向へ動く</p>
         </header>
 
-        <section id="simulation-section">
-            <div id="canvas-container"></div>
-        </section>
+        <div class="layout">
+            <section id="simulation-section">
+                <div id="canvas-container"></div>
+            </section>
 
-        <section id="controls-section">
-            <article>
-                <fieldset class="object-toggle-group">
-                    <legend>実験するオブジェクトを選ぼう</legend>
-                    <div class="toggle-buttons grid">
-                        <button id="btnApple" class="primary">🍎 りんご（普通の重さ）</button>
-                        <button id="btnBalloon" class="outline">🎈 ヘリウム風船（軽く浮く）</button>
+            <aside id="controls">
+
+                <div class="card">
+                    <div class="card-title">🚀 エンジン</div>
+                    <button id="engineBtn" class="btn btn-engine">🚀 エンジン点火！</button>
+
+                    <div class="dir-label">加速の向き</div>
+                    <div class="dir-row">
+                        <button class="dir-btn" data-angle="3.14159">⬅ 左</button>
+                        <button class="dir-btn selected" data-angle="0">右 ➡</button>
                     </div>
-                </fieldset>
 
-                <div class="visual-options">
-                    <label><input type="checkbox" id="showBreakdown" checked> 1. 重力と慣性力の分解矢印を表示</label>
-                    <label><input type="checkbox" id="showVectors" checked> 2. 合力（見かけの重力）の矢印を表示</label>
+                    <label class="slider-label">
+                        加速度の大きさ：<span id="forceVal" class="num">1.0</span>
+                    </label>
+                    <input type="range" id="forcePower" value="1.0" min="0.2" max="2.0" step="0.2">
                 </div>
-            </article>
-        </section>
 
-        <footer>
-            <small>💡 ヒント：マウスで車を直接ドラッグして、左右に急発進・急ブレーキさせてみよう！風船はどうなるかな？</small>
-        </footer>
+                <div class="card">
+                    <div class="card-title">🔬 表示オブジェクト</div>
+                    <div class="toggle-row">
+                        <button id="toggleApple" class="btn btn-tog active">🍎 りんご</button>
+                        <button id="toggleBalloon" class="btn btn-tog active">🎈 風船</button>
+                    </div>
+                    <label class="check-label">
+                        <input type="checkbox" id="showVecCheck" checked>
+                        力の矢印を表示
+                    </label>
+                </div>
+
+                <button id="resetBtn" class="btn btn-reset">🔄 リセット</button>
+
+            </aside>
+        </div>
     </main>
-    <script src="sketch.js"></script>
+    <script src="sketch.js?v=5"></script>
 </body>
-
 </html>
